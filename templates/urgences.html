@@ -1,0 +1,487 @@
+{% extends "base.html" %}
+
+{% block title %}Services d'Urgence - MediCare AI{% endblock %}
+
+{% block extra_css %}
+<style>
+.emergency-header {
+    background: linear-gradient(135deg, var(--danger-red) 0%, #dc2626 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.emergency-card {
+    background: white;
+    border: 2px solid var(--danger-red);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.emergency-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(220, 38, 38, 0.2);
+}
+
+.emergency-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--danger-red);
+    text-decoration: none;
+}
+
+.emergency-number:hover {
+    color: #dc2626;
+}
+
+.urgency-level {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.urgency-critical {
+    background: var(--danger-red);
+    color: white;
+}
+
+.urgency-high {
+    background: #f59e0b;
+    color: white;
+}
+
+.urgency-medium {
+    background: #3b82f6;
+    color: white;
+}
+
+.info-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="emergency-header">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">
+            <i class="fas fa-ambulance me-3"></i>Services d'Urgence
+        </h1>
+        <p class="lead">
+            Numéros d'urgence et conseils en cas de situation critique
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Numéros d'urgence principaux -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4 text-center">
+                <i class="fas fa-phone-alt text-danger me-2"></i>Numéros d'Urgence
+            </h2>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="emergency-card text-center">
+                <div class="urgency-level urgency-critical mb-3">URGENCE VITALE</div>
+                <i class="fas fa-ambulance text-danger mb-3" style="font-size: 3rem;"></i>
+                <h3 class="fw-bold mb-2">SAMU</h3>
+                <a href="tel:15" class="emergency-number">15</a>
+                <p class="text-muted mt-2">Urgences médicales</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="emergency-card text-center">
+                <div class="urgency-level urgency-critical mb-3">URGENCE VITALE</div>
+                <i class="fas fa-fire-extinguisher text-danger mb-3" style="font-size: 3rem;"></i>
+                <h3 class="fw-bold mb-2">Pompiers</h3>
+                <a href="tel:18" class="emergency-number">18</a>
+                <p class="text-muted mt-2">Incendies, accidents</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="emergency-card text-center">
+                <div class="urgency-level urgency-high mb-3">URGENCE SÉCURITAIRE</div>
+                <i class="fas fa-shield-alt text-warning mb-3" style="font-size: 3rem;"></i>
+                <h3 class="fw-bold mb-2">Police</h3>
+                <a href="tel:17" class="emergency-number">17</a>
+                <p class="text-muted mt-2">Urgences sécuritaires</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Autres numéros utiles -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="fw-bold mb-4">
+                <i class="fas fa-info-circle text-primary me-2"></i>Autres Numéros Utiles
+            </h3>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="info-card">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-phone text-primary me-3" style="font-size: 2rem;"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Numéro d'urgence européen</h5>
+                        <a href="tel:112" class="h4 text-primary text-decoration-none">112</a>
+                        <p class="text-muted mb-0">Fonctionne dans toute l'Europe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="info-card">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-pills text-success me-3" style="font-size: 2rem;"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Centre antipoison</h5>
+                        <a href="tel:0825812822" class="h4 text-success text-decoration-none">08 25 81 28 22</a>
+                        <p class="text-muted mb-0">Intoxications et empoisonnements</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Que faire en cas d'urgence -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="fw-bold mb-4">
+                <i class="fas fa-exclamation-triangle text-warning me-2"></i>Que Faire en Cas d'Urgence ?
+            </h3>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card-modern">
+                <h5 class="fw-bold text-danger mb-3">
+                    <i class="fas fa-heartbeat me-2"></i>Urgence Médicale
+                </h5>
+                <ol class="list-unstyled">
+                    <li class="mb-2">
+                        <span class="badge bg-danger me-2">1</span>
+                        <strong>Appelez le 15 (SAMU)</strong>
+                    </li>
+                    <li class="mb-2">
+                        <span class="badge bg-danger me-2">2</span>
+                        Restez calme et parlez clairement
+                    </li>
+                    <li class="mb-2">
+                        <span class="badge bg-danger me-2">3</span>
+                        Donnez votre localisation précise
+                    </li>
+                    <li class="mb-2">
+                        <span class="badge bg-danger me-2">4</span>
+                        Décrivez les symptômes observés
+                    </li>
+                    <li class="mb-2">
+                        <span class="badge bg-danger me-2">5</span>
+                        Ne raccrochez pas en premier
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card-modern">
+                <h5 class="fw-bold text-warning mb-3">
+                    <i class="fas fa-first-aid me-2"></i>Premiers Secours
+                </h5>
+                <div class="mb-3">
+                    <h6 class="fw-bold">Position Latérale de Sécurité (PLS)</h6>
+                    <p class="small text-muted">Pour une personne inconsciente qui respire</p>
+                </div>
+                <div class="mb-3">
+                    <h6 class="fw-bold">Massage Cardiaque</h6>
+                    <p class="small text-muted">30 compressions + 2 insufflations</p>
+                </div>
+                <div class="mb-3">
+                    <h6 class="fw-bold">Hémorragie</h6>
+                    <p class="small text-muted">Compression directe sur la plaie</p>
+                </div>
+                <button class="btn btn-outline-primary btn-sm" onclick="showFirstAidGuide()">
+                    <i class="fas fa-book me-1"></i>Guide complet
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hôpitaux les plus proches -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="fw-bold mb-4">
+                <i class="fas fa-hospital text-primary me-2"></i>Hôpitaux les Plus Proches
+            </h3>
+        </div>
+        
+        <div class="col-12">
+            <div class="card-modern">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="mb-3">
+                            Localisez rapidement les hôpitaux et services d'urgence près de votre position.
+                        </p>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="emergency-location"
+                                placeholder="Votre adresse ou ville"
+                            >
+                            <button class="btn btn-primary" onclick="findEmergencyHospitals()">
+                                <i class="fas fa-search me-1"></i>Rechercher
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div id="emergency-map" style="height: 200px; border-radius: 8px; border: 1px solid var(--border-color);"></div>
+                    </div>
+                </div>
+                
+                <div id="emergency-hospitals-results" style="display: none;">
+                    <hr>
+                    <h6 class="fw-bold mb-3">Hôpitaux trouvés :</h6>
+                    <div id="hospitals-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Guide des premiers secours -->
+<div class="modal fade" id="firstAidModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-first-aid text-danger me-2"></i>Guide des Premiers Secours
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="accordion" id="firstAidAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pls">
+                                Position Latérale de Sécurité
+                            </button>
+                        </h2>
+                        <div id="pls" class="accordion-collapse collapse show">
+                            <div class="accordion-body">
+                                <ol>
+                                    <li>Vérifiez que la personne respire</li>
+                                    <li>Placez le bras le plus proche de vous à angle droit</li>
+                                    <li>Pliez la jambe opposée</li>
+                                    <li>Tournez la personne vers vous</li>
+                                    <li>Inclinez la tête vers l'arrière</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rcp">
+                                Réanimation Cardio-Pulmonaire
+                            </button>
+                        </h2>
+                        <div id="rcp" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <ol>
+                                    <li>Vérifiez l'absence de pouls</li>
+                                    <li>Placez vos mains au centre du thorax</li>
+                                    <li>30 compressions rapides et profondes</li>
+                                    <li>2 insufflations bouche-à-bouche</li>
+                                    <li>Répétez jusqu'à l'arrivée des secours</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let emergencyMap = null;
+let emergencyMarkersGroup = null;
+
+// Initialiser la carte d'urgence
+function initEmergencyMap() {
+    if (emergencyMap) return;
+    
+    emergencyMap = L.map('emergency-map').setView([33.5731, -7.5898], 12);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(emergencyMap);
+    
+    emergencyMarkersGroup = L.layerGroup().addTo(emergencyMap);
+}
+
+function showFirstAidGuide() {
+    const modal = new bootstrap.Modal(document.getElementById('firstAidModal'));
+    modal.show();
+}
+
+async function findEmergencyHospitals() {
+    const location = document.getElementById('emergency-location').value;
+    
+    if (!location.trim()) {
+        showNotification('Veuillez saisir une localisation', 'warning');
+        return;
+    }
+    
+    try {
+        const response = await axios.post('/api/hospitals', {
+            location: location
+        });
+        
+        if (response.data.success) {
+            displayEmergencyHospitals(response.data.hospitals);
+            showNotification(`${response.data.hospitals.length} hôpital(x) trouvé(s)`, 'success');
+        } else {
+            showNotification('Aucun hôpital trouvé', 'warning');
+        }
+    } catch (error) {
+        console.error('Erreur:', error);
+        showNotification('Erreur lors de la recherche', 'error');
+    }
+}
+
+function displayEmergencyHospitals(hospitals) {
+    const resultsContainer = document.getElementById('emergency-hospitals-results');
+    const hospitalsList = document.getElementById('hospitals-list');
+    
+    hospitalsList.innerHTML = '';
+    
+    // Initialiser la carte
+    initEmergencyMap();
+    
+    // Effacer les marqueurs existants
+    if (emergencyMarkersGroup) {
+        emergencyMarkersGroup.clearLayers();
+    }
+    
+    const bounds = [];
+    
+    hospitals.slice(0, 3).forEach((hospital, index) => {
+        const hospitalCard = document.createElement('div');
+        hospitalCard.className = 'border rounded p-3 mb-2';
+        hospitalCard.innerHTML = `
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 class="fw-bold mb-1">${hospital.name}</h6>
+                    <p class="text-muted mb-2">${hospital.address}</p>
+                    <small class="text-primary">
+                        <i class="fas fa-route me-1"></i>${hospital.distance} km
+                    </small>
+                </div>
+                <div class="text-end">
+                    <button class="btn btn-outline-primary btn-sm" onclick="getDirections('${hospital.address}')">
+                        <i class="fas fa-directions me-1"></i>Itinéraire
+                    </button>
+                    ${hospital.phone ? `
+                        <a href="tel:${hospital.phone}" class="btn btn-danger btn-sm mt-1">
+                            <i class="fas fa-phone me-1"></i>Appeler
+                        </a>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+        hospitalsList.appendChild(hospitalCard);
+        
+        // Ajouter marqueur sur la carte
+        const lat = 33.5731 + (Math.random() - 0.5) * 0.1;
+        const lng = -7.5898 + (Math.random() - 0.5) * 0.1;
+        bounds.push([lat, lng]);
+        
+        const marker = L.marker([lat, lng], {
+            icon: L.divIcon({
+                className: 'hospital-marker',
+                html: '<div style="background-color: #dc2626; width: 25px; height: 25px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px;"><i class="fas fa-hospital"></i></div>',
+                iconSize: [25, 25],
+                iconAnchor: [12.5, 12.5]
+            })
+        });
+        
+        marker.bindPopup(`
+            <div class="hospital-popup">
+                <h6 class="fw-bold mb-2 text-danger">
+                    <i class="fas fa-hospital me-1"></i>${hospital.name}
+                </h6>
+                <p class="mb-1 small">${hospital.address}</p>
+                <p class="mb-2 small text-muted">
+                    <i class="fas fa-route me-1"></i>${hospital.distance} km
+                </p>
+                <div class="d-flex gap-1">
+                    <button class="btn btn-primary btn-sm" onclick="getDirections('${hospital.address}')">
+                        <i class="fas fa-directions"></i>
+                    </button>
+                    ${hospital.phone ? `
+                        <a href="tel:${hospital.phone}" class="btn btn-danger btn-sm">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    ` : ''}
+                </div>
+            </div>
+        `);
+        
+        emergencyMarkersGroup.addLayer(marker);
+    });
+    
+    if (bounds.length > 0 && emergencyMap) {
+        emergencyMap.fitBounds(bounds, { padding: [10, 10] });
+    }
+    
+    resultsContainer.style.display = 'block';
+}
+
+function getDirections(address) {
+    const encodedAddress = encodeURIComponent(address);
+    window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`, '_blank');
+}
+
+// Initialiser la carte au chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+    initEmergencyMap();
+    
+    // Auto-localisation si géolocalisation disponible
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const userLat = position.coords.latitude;
+            const userLng = position.coords.longitude;
+            
+            if (emergencyMap) {
+                emergencyMap.setView([userLat, userLng], 14);
+                
+                L.marker([userLat, userLng], {
+                    icon: L.divIcon({
+                        className: 'user-location-marker',
+                        html: '<div style="background-color: #007bff; width: 15px; height: 15px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
+                        iconSize: [15, 15],
+                        iconAnchor: [7.5, 7.5]
+                    })
+                }).addTo(emergencyMap).bindPopup('Votre position');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

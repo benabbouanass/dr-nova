@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Médicaments - Dr. Nova{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5 fade-in">
+            <h1 class="display-4 fw-bold text-gradient">
+                <i class="fas fa-capsules me-3"></i>Base de Données Médicaments
+            </h1>
+            <p class="lead text-muted">Recherchez des informations sur les médicaments</p>
+        </div>
+
+        <!-- Recherche de médicament -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card-modern">
+                    <h4 class="fw-bold mb-4">
+                        <i class="fas fa-search me-2 text-primary"></i>Rechercher un médicament
+                    </h4>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Nom du médicament</label>
+                        <div class="input-group">
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="medicine-name"
+                                   placeholder="Ex: Paracétamol, Ibuprofène...">
+                            <button class="btn btn-primary btn-lg" id="search-medicine-btn">
+                                <i class="fas fa-search me-2"></i>Rechercher
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Résultat de recherche -->
+        <div id="medicine-result" class="row justify-content-center" style="display: none;">
+            <div class="col-lg-10">
+                <div class="card-modern">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">
+                            <i class="fas fa-pills me-2 text-success"></i>
+                            <span id="medicine-result-name"></span>
+                        </h4>
+                        <span class="badge bg-success" id="medicine-status">Disponible</span>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Informations générales -->
+                        <div class="col-md-6">
+                            <div class="bg-light rounded p-4">
+                                <h5 class="fw-bold mb-3">
+                                    <i class="fas fa-info-circle me-2 text-primary"></i>Informations
+                                </h5>
+                                <div id="medicine-info"></div>
+                            </div>
+                        </div>
+
+                        <!-- Dosage et usage -->
+                        <div class="col-md-6">
+                            <div class="bg-light rounded p-4">
+                                <h5 class="fw-bold mb-3">
+                                    <i class="fas fa-prescription me-2 text-warning"></i>Posologie
+                                </h5>
+                                <div id="medicine-dosage"></div>
+                            </div>
+                        </div>
+
+                        <!-- Effets secondaires -->
+                        <div class="col-12">
+                            <div class="alert alert-warning">
+                                <h6 class="fw-bold">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Effets secondaires
+                                </h6>
+                                <div id="medicine-side-effects"></div>
+                            </div>
+                        </div>
+
+                        <!-- Interactions médicamenteuses -->
+                        <div class="col-12" id="interactions-section" style="display: none;">
+                            <div class="alert alert-danger">
+                                <h6 class="fw-bold">
+                                    <i class="fas fa-exclamation-circle me-2"></i>Interactions médicamenteuses
+                                </h6>
+                                <div id="medicine-interactions"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Médicaments populaires -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="fw-bold mb-4 text-center">Médicaments courants</h3>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card-modern text-center hover-lift">
+                    <i class="fas fa-tablets text-primary mb-3" style="font-size: 3rem;"></i>
+                    <h5 class="fw-bold">Paracétamol</h5>
+                    <p class="text-muted small">Analgésique et antipyrétique</p>
+                    <button class="btn btn-outline-primary btn-sm quick-search" data-medicine="Paracétamol">
+                        Voir détails
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card-modern text-center hover-lift">
+                    <i class="fas fa-capsules text-success mb-3" style="font-size: 3rem;"></i>
+                    <h5 class="fw-bold">Ibuprofène</h5>
+                    <p class="text-muted small">Anti-inflammatoire</p>
+                    <button class="btn btn-outline-success btn-sm quick-search" data-medicine="Ibuprofène">
+                        Voir détails
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card-modern text-center hover-lift">
+                    <i class="fas fa-pills text-warning mb-3" style="font-size: 3rem;"></i>
+                    <h5 class="fw-bold">Aspirine</h5>
+                    <p class="text-muted small">Antiagrégant plaquettaire</p>
+                    <button class="btn btn-outline-warning btn-sm quick-search" data-medicine="Aspirine">
+                        Voir détails
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card-modern text-center hover-lift">
+                    <i class="fas fa-prescription-bottle text-danger mb-3" style="font-size: 3rem;"></i>
+                    <h5 class="fw-bold">Amoxicilline</h5>
+                    <p class="text-muted small">Antibiotique</p>
+                    <button class="btn btn-outline-danger btn-sm quick-search" data-medicine="Amoxicilline">
+                        Voir détails
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Recherche de médicament
+document.getElementById('search-medicine-btn').addEventListener('click', searchMedicine);
+document.getElementById('medicine-name').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') searchMedicine();
+});
+
+// Recherche rapide
+document.querySelectorAll('.quick-search').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const medicine = this.getAttribute('data-medicine');
+        document.getElementById('medicine-name').value = medicine;
+        searchMedicine();
+    });
+});
+
+function searchMedicine() {
+    const medicineName = document.getElementById('medicine-name').value.trim();
+    
+    if (!medicineName) {
+        showNotification('Veuillez entrer un nom de médicament', 'warning');
+        return;
+    }
+
+    // Afficher un loader
+    const resultDiv = document.getElementById('medicine-result');
+    resultDiv.style.display = 'block';
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    // Appel API
+    axios.post('/api/medicine', {
+        medicine_name: medicineName
+    })
+    .then(response => {
+        if (response.data.success) {
+            displayMedicineInfo(response.data.medicine, response.data.interactions);
+        } else {
+            showNotification('Médicament non trouvé', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        showNotification('Erreur lors de la recherche', 'error');
+    });
+}
+
+function displayMedicineInfo(medicine, interactions) {
+    // Nom
+    document.getElementById('medicine-result-name').textContent = medicine.name || 'Non disponible';
+
+    // Informations générales
+    const infoHtml = `
+        <p><strong>Classe thérapeutique:</strong> ${medicine.class || 'Non spécifiée'}</p>
+        <p><strong>Forme:</strong> ${medicine.form || 'Non spécifiée'}</p>
+        <p><strong>Indication:</strong> ${medicine.indication || 'Non spécifiée'}</p>
+    `;
+    document.getElementById('medicine-info').innerHTML = infoHtml;
+
+    // Dosage
+    const dosageHtml = `
+        <p><strong>Dosage:</strong> ${medicine.dosage || 'Consulter un médecin'}</p>
+        <p><strong>Fréquence:</strong> ${medicine.frequency || 'Selon prescription'}</p>
+    `;
+    document.getElementById('medicine-dosage').innerHTML = dosageHtml;
+
+    // Effets secondaires
+    const sideEffects = medicine.side_effects || ['Consulter la notice'];
+    const sideEffectsHtml = '<ul>' + sideEffects.map(effect => `<li>${effect}</li>`).join('') + '</ul>';
+    document.getElementById('medicine-side-effects').innerHTML = sideEffectsHtml;
+
+    // Interactions
+    if (interactions && interactions.length > 0) {
+        const interactionsHtml = '<ul>' + interactions.map(int => `<li>${int}</li>`).join('') + '</ul>';
+        document.getElementById('medicine-interactions').innerHTML = interactionsHtml;
+        document.getElementById('interactions-section').style.display = 'block';
+    } else {
+        document.getElementById('interactions-section').style.display = 'none';
+    }
+
+    showNotification('Informations chargées', 'success');
+}
+
+function showNotification(message, type) {
+    const toast = document.getElementById('notification-toast');
+    const toastBody = document.getElementById('toast-message');
+    toastBody.textContent = message;
+    
+    const bsToast = new bootstrap.Toast(toast);
+    bsToast.show();
+}
+</script>
+{% endblock %}

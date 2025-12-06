@@ -1,0 +1,117 @@
+<!-- Modal de création de profil -->
+<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary text-white">
+                <h5 class="modal-title" id="profileModalLabel">
+                    <i class="fas fa-user-plus me-2"></i>Créer un Profil Médical
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <form id="create-profile-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="create-nom" class="form-label">
+                                    <i class="fas fa-user me-1"></i>Nom *
+                                </label>
+                                <input type="text" class="form-control" id="create-nom" name="nom" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="create-prenom" class="form-label">
+                                    <i class="fas fa-user me-1"></i>Prénom *
+                                </label>
+                                <input type="text" class="form-control" id="create-prenom" name="prenom" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="create-age" class="form-label">
+                                    <i class="fas fa-birthday-cake me-1"></i>Âge *
+                                </label>
+                                <input type="number" class="form-control" id="create-age" name="age" min="0" max="120" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="create-sexe" class="form-label">
+                                    <i class="fas fa-venus-mars me-1"></i>Sexe *
+                                </label>
+                                <select class="form-select" id="create-sexe" name="sexe" required>
+                                    <option value="">Choisir...</option>
+                                    <option value="Homme">Homme</option>
+                                    <option value="Femme">Femme</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="create-telephone" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>Téléphone
+                                </label>
+                                <input type="tel" class="form-control" id="create-telephone" name="telephone" placeholder="+212 6XX XXX XXX">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="create-email" class="form-label">
+                            <i class="fas fa-envelope me-1"></i>Email
+                        </label>
+                        <input type="email" class="form-control" id="create-email" name="email" placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="create-maladies" class="form-label">
+                            <i class="fas fa-notes-medical me-1"></i>Maladies connues
+                        </label>
+                        <textarea class="form-control" id="create-maladies" name="maladies_connues" rows="2" 
+                                  placeholder="Diabète, Hypertension, Asthme... (séparées par des virgules)"></textarea>
+                        <div class="form-text">Listez vos maladies chroniques ou antécédents médicaux importants</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="create-allergies" class="form-label">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Allergies
+                        </label>
+                        <textarea class="form-control" id="create-allergies" name="allergies" rows="2" 
+                                  placeholder="Pénicilline, Arachides, Pollen... (séparées par des virgules)"></textarea>
+                        <div class="form-text">Indiquez toutes vos allergies connues (médicaments, aliments, etc.)</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="create-medicaments" class="form-label">
+                            <i class="fas fa-pills me-1"></i>Médicaments actuels
+                        </label>
+                        <textarea class="form-control" id="create-medicaments" name="medicaments_actuels" rows="2" 
+                                  placeholder="Paracétamol, Aspirine... (séparés par des virgules)"></textarea>
+                        <div class="form-text">Listez les médicaments que vous prenez régulièrement</div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Confidentialité :</strong> Toutes vos données médicales sont chiffrées et sécurisées. 
+                        Elles ne seront jamais partagées sans votre consentement.
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Créer le Profil
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

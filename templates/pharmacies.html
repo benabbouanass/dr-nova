@@ -1,0 +1,638 @@
+{% extends "base.html" %}
+
+{% block title %}Recherche de Pharmacies - MediCare AI{% endblock %}
+
+{% block extra_css %}
+<style>
+.search-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(46, 134, 171, 0.15);
+    overflow: hidden;
+}
+
+.search-header {
+    background: linear-gradient(135deg, var(--success-green) 0%, #059669 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.pharmacy-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.pharmacy-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.pharmacy-status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-open {
+    background: var(--success-green);
+    color: white;
+}
+
+.status-closed {
+    background: var(--danger-red);
+    color: white;
+}
+
+.status-24h {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.distance-badge {
+    background: var(--light-gray);
+    color: var(--text-dark);
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.search-filters {
+    background: var(--light-gray);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.map-container {
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="search-container fade-in">
+        <!-- Header -->
+        <div class="search-header">
+            <h1 class="mb-3">
+                <i class="fas fa-pills me-3"></i>Recherche de Pharmacies
+            </h1>
+            <p class="lead mb-0">
+                Trouvez rapidement les pharmacies ouvertes près de chez vous
+            </p>
+        </div>
+        
+        <!-- Formulaire de recherche -->
+        <div class="p-4">
+            <form id="pharmacy-search-form">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label for="location" class="form-label">
+                                <i class="fas fa-map-marker-alt me-2"></i>Votre localisation
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="location" 
+                                name="location"
+                                placeholder="Ville, adresse ou code postal (ex: Casablanca)"
+                                required
+                            >
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3">
+                        <div class="mb-3">
+                            <label for="search-type" class="form-label">
+                                <i class="fas fa-filter me-2"></i>Type de recherche
+                            </label>
+                            <select class="form-select" id="search-type" name="search_type">
+                                <option value="all">Toutes les pharmacies</option>
+                                <option value="open">Ouvertes maintenant</option>
+                                <option value="night">Pharmacies de garde</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3">
+                        <div class="mb-3">
+                            <label for="radius" class="form-label">
+                                <i class="fas fa-circle me-2"></i>Rayon (km)
+                            </label>
+                            <select class="form-select" id="radius" name="radius">
+                                <option value="1">1 km</option>
+                                <option value="3" selected>3 km</option>
+                                <option value="5">5 km</option>
+                                <option value="10">10 km</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-search me-2"></i>Rechercher Pharmacies
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Filtres rapides -->
+    <div class="search-filters mt-4" style="display: none;" id="quick-filters">
+        <h5 class="fw-bold mb-3">
+            <i class="fas fa-bolt me-2"></i>Recherches rapides
+        </h5>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-success btn-sm" data-filter="garde">
+                <i class="fas fa-moon me-1"></i>Pharmacies de garde
+            </button>
+            <button class="btn btn-outline-primary btn-sm" data-filter="24h">
+                <i class="fas fa-clock me-1"></i>Ouvertes 24h/24
+            </button>
+            <button class="btn btn-outline-warning btn-sm" data-filter="proche">
+                <i class="fas fa-walking me-1"></i>Les plus proches
+            </button>
+            <button class="btn btn-outline-info btn-sm" data-filter="note">
+                <i class="fas fa-star me-1"></i>Mieux notées
+            </button>
+        </div>
+    </div>
+    
+    <!-- Résultats -->
+    <div id="results-container" style="display: none;">
+        <div class="row mt-4">
+            <!-- Liste des pharmacies -->
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0">
+                        <i class="fas fa-list me-2"></i>Pharmacies trouvées
+                        <span class="badge bg-primary ms-2" id="results-count">0</span>
+                    </h4>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-outline-secondary btn-sm" id="sort-distance">
+                            <i class="fas fa-sort-amount-down me-1"></i>Distance
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" id="sort-status">
+                            <i class="fas fa-clock me-1"></i>Statut
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="pharmacies-list">
+                    <!-- Les pharmacies seront ajoutées ici dynamiquement -->
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Pagination pharmacies" id="pagination-container" style="display: none;">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item">
+                            <a class="page-link" href="#" id="prev-page">Précédent</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link" href="#" id="current-page">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" id="next-page">Suivant</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Carte -->
+            <div class="col-lg-4">
+                <div class="card-modern">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-map me-2"></i>Carte
+                    </h5>
+                    <div id="pharmacy-map" class="map-container"></div>
+                </div>
+                
+                <!-- Informations utiles -->
+                <div class="card-modern mt-3">
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-info-circle me-2"></i>Informations Utiles
+                    </h6>
+                    <div class="small">
+                        <div class="mb-2">
+                            <i class="fas fa-clock text-success me-2"></i>
+                            <strong>Horaires standards :</strong> 8h-20h en semaine
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-moon text-primary me-2"></i>
+                            <strong>Pharmacies de garde :</strong> Service 24h/24
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-phone text-warning me-2"></i>
+                            <strong>Urgences :</strong> Appelez le 15 (SAMU)
+                        </div>
+                        <div>
+                            <i class="fas fa-credit-card text-info me-2"></i>
+                            <strong>Paiement :</strong> Espèces, CB, chèque
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- État de chargement -->
+    <div id="loading-container" style="display: none;">
+        <div class="card-modern text-center mt-4">
+            <div class="spinner-custom mx-auto mb-3"></div>
+            <h5 class="fw-bold mb-2">Recherche en cours...</h5>
+            <p class="text-muted mb-0">Localisation des pharmacies dans votre secteur</p>
+        </div>
+    </div>
+    
+    <!-- Aucun résultat -->
+    <div id="no-results" style="display: none;">
+        <div class="card-modern text-center mt-4">
+            <i class="fas fa-search text-muted" style="font-size: 4rem; opacity: 0.3;"></i>
+            <h4 class="fw-bold mt-3 mb-2">Aucune pharmacie trouvée</h4>
+            <p class="text-muted mb-3">
+                Essayez d'élargir votre zone de recherche ou vérifiez votre localisation.
+            </p>
+            <button class="btn btn-primary" onclick="document.getElementById('location').focus()">
+                <i class="fas fa-redo me-2"></i>Nouvelle recherche
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('pharmacy-search-form');
+    const loadingContainer = document.getElementById('loading-container');
+    const resultsContainer = document.getElementById('results-container');
+    const noResults = document.getElementById('no-results');
+    const pharmaciesList = document.getElementById('pharmacies-list');
+    const resultsCount = document.getElementById('results-count');
+    
+    let currentPharmacies = [];
+    let currentPage = 1;
+    const itemsPerPage = 6;
+    let map = null;
+    let markersGroup = null;
+    
+    // Initialiser la carte Leaflet
+    function initMap() {
+        if (map) return;
+        
+        map = L.map('pharmacy-map').setView([33.5731, -7.5898], 12); // Casablanca par défaut
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        markersGroup = L.layerGroup().addTo(map);
+    }
+    
+    // Soumission du formulaire
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const searchData = {
+            location: formData.get('location'),
+            search_type: formData.get('search_type')
+        };
+        
+        if (!searchData.location.trim()) {
+            showNotification('Veuillez saisir une localisation', 'warning');
+            return;
+        }
+        
+        await searchPharmacies(searchData);
+    });
+    
+    // Filtres rapides
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            const location = document.getElementById('location').value;
+            
+            if (!location.trim()) {
+                showNotification('Veuillez d\'abord saisir une localisation', 'warning');
+                document.getElementById('location').focus();
+                return;
+            }
+            
+            let searchType = 'all';
+            if (filter === 'garde' || filter === '24h') {
+                searchType = 'night';
+            }
+            
+            searchPharmacies({ location, search_type: searchType });
+        });
+    });
+    
+    // Fonction de recherche
+    async function searchPharmacies(data) {
+        showLoading();
+        
+        try {
+            const response = await axios.post('/api/pharmacies', data);
+            
+            if (response.data.success) {
+                currentPharmacies = response.data.pharmacies;
+                displayResults();
+                showNotification(`${currentPharmacies.length} pharmacie(s) trouvée(s)`, 'success');
+            } else {
+                showNoResults();
+            }
+        } catch (error) {
+            console.error('Erreur:', error);
+            showNotification('Erreur lors de la recherche: ' + error.message, 'error');
+            showNoResults();
+        }
+    }
+    
+    function showLoading() {
+        loadingContainer.style.display = 'block';
+        resultsContainer.style.display = 'none';
+        noResults.style.display = 'none';
+    }
+    
+    function displayResults() {
+        if (currentPharmacies.length === 0) {
+            showNoResults();
+            return;
+        }
+        
+        loadingContainer.style.display = 'none';
+        noResults.style.display = 'none';
+        resultsContainer.style.display = 'block';
+        
+        resultsCount.textContent = currentPharmacies.length;
+        
+        // Initialiser la carte
+        initMap();
+        
+        // Afficher les pharmacies
+        displayPharmacies();
+        
+        // Afficher sur la carte
+        displayPharmaciesOnMap();
+        
+        // Afficher les filtres rapides
+        document.getElementById('quick-filters').style.display = 'block';
+    }
+    
+    function displayPharmacies() {
+        pharmaciesList.innerHTML = '';
+        
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const pharmaciesToShow = currentPharmacies.slice(startIndex, endIndex);
+        
+        pharmaciesToShow.forEach(pharmacy => {
+            const pharmacyCard = createPharmacyCard(pharmacy);
+            pharmaciesList.appendChild(pharmacyCard);
+        });
+        
+        // Mise à jour de la pagination
+        updatePagination();
+    }
+    
+    function createPharmacyCard(pharmacy) {
+        const card = document.createElement('div');
+        card.className = 'pharmacy-card fade-in';
+        
+        // Déterminer la classe de statut
+        let statusClass = 'status-closed';
+        let statusIcon = 'fas fa-times-circle';
+        
+        if (pharmacy.status.includes('Ouvert') || pharmacy.status.includes('24h')) {
+            statusClass = pharmacy.status.includes('24h') ? 'status-24h' : 'status-open';
+            statusIcon = 'fas fa-check-circle';
+        }
+        
+        card.innerHTML = `
+            <div class="pharmacy-status ${statusClass}">
+                <i class="${statusIcon} me-1"></i>${pharmacy.status}
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="fw-bold mb-2">
+                        <i class="fas fa-pills text-success me-2"></i>${pharmacy.name}
+                    </h5>
+                    <p class="text-muted mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>${pharmacy.address}
+                    </p>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="distance-badge">
+                            <i class="fas fa-route me-1"></i>${formatDistance(pharmacy.distance)}
+                        </span>
+                        ${pharmacy.phone !== 'Non disponible' ? `
+                            <a href="tel:${pharmacy.phone}" class="text-decoration-none">
+                                <i class="fas fa-phone text-primary me-1"></i>${pharmacy.phone}
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+                
+                <div class="col-md-4 text-md-end">
+                    <div class="btn-group-vertical d-grid gap-2">
+                        <button class="btn btn-outline-primary btn-sm" onclick="getDirections('${pharmacy.address}')">
+                            <i class="fas fa-directions me-1"></i>Itinéraire
+                        </button>
+                        <button class="btn btn-outline-success btn-sm" onclick="getPharmacyInfo('${pharmacy.name}')">
+                            <i class="fas fa-info-circle me-1"></i>Infos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        return card;
+    }
+    
+    function updatePagination() {
+        const totalPages = Math.ceil(currentPharmacies.length / itemsPerPage);
+        const paginationContainer = document.getElementById('pagination-container');
+        
+        if (totalPages <= 1) {
+            paginationContainer.style.display = 'none';
+            return;
+        }
+        
+        paginationContainer.style.display = 'block';
+        
+        // Mise à jour des boutons de pagination
+        document.getElementById('prev-page').onclick = () => {
+            if (currentPage > 1) {
+                currentPage--;
+                displayPharmacies();
+            }
+        };
+        
+        document.getElementById('next-page').onclick = () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayPharmacies();
+            }
+        };
+        
+        document.getElementById('current-page').textContent = `${currentPage} / ${totalPages}`;
+    }
+    
+    function showNoResults() {
+        loadingContainer.style.display = 'none';
+        resultsContainer.style.display = 'none';
+        noResults.style.display = 'block';
+    }
+    
+    function formatDistance(distance) {
+        if (distance < 1) {
+            return Math.round(distance * 1000) + ' m';
+        }
+        return distance.toFixed(1) + ' km';
+    }
+    
+    // Fonctions globales
+    window.getDirections = function(address) {
+        const encodedAddress = encodeURIComponent(address);
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`, '_blank');
+    };
+    
+    window.getPharmacyInfo = function(name) {
+        showNotification(`Informations détaillées pour ${name}`, 'info');
+        // Ici on pourrait ouvrir un modal avec plus d'infos
+    };
+    
+    // Tri des résultats
+    document.getElementById('sort-distance').addEventListener('click', function() {
+        currentPharmacies.sort((a, b) => a.distance - b.distance);
+        currentPage = 1;
+        displayPharmacies();
+        this.classList.add('active');
+        document.getElementById('sort-status').classList.remove('active');
+    });
+    
+    document.getElementById('sort-status').addEventListener('click', function() {
+        currentPharmacies.sort((a, b) => {
+            const statusOrder = { 'Ouvert 24h/24': 0, 'Ouvert': 1, 'Fermé': 2 };
+            return (statusOrder[a.status] || 3) - (statusOrder[b.status] || 3);
+        });
+        currentPage = 1;
+        displayPharmacies();
+        this.classList.add('active');
+        document.getElementById('sort-distance').classList.remove('active');
+    });
+    
+    // Fonction pour afficher les pharmacies sur la carte
+    function displayPharmaciesOnMap() {
+        if (!map || !markersGroup) return;
+        
+        // Effacer les marqueurs existants
+        markersGroup.clearLayers();
+        
+        const bounds = [];
+        
+        currentPharmacies.forEach((pharmacy, index) => {
+            // Utiliser des coordonnées approximatives pour la démo
+            // En production, vous devriez géocoder les adresses
+            const lat = 33.5731 + (Math.random() - 0.5) * 0.1;
+            const lng = -7.5898 + (Math.random() - 0.5) * 0.1;
+            
+            bounds.push([lat, lng]);
+            
+            // Icône personnalisée selon le statut
+            let iconColor = 'red';
+            if (pharmacy.status.includes('Ouvert')) {
+                iconColor = 'green';
+            } else if (pharmacy.status.includes('24h')) {
+                iconColor = 'blue';
+            }
+            
+            const marker = L.marker([lat, lng], {
+                icon: L.divIcon({
+                    className: 'custom-pharmacy-marker',
+                    html: `<div style="background-color: ${iconColor}; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
+                })
+            });
+            
+            marker.bindPopup(`
+                <div class="pharmacy-popup">
+                    <h6 class="fw-bold mb-2">${pharmacy.name}</h6>
+                    <p class="mb-1 small">${pharmacy.address}</p>
+                    <p class="mb-2 small text-muted">
+                        <i class="fas fa-route me-1"></i>${formatDistance(pharmacy.distance)}
+                    </p>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-primary btn-sm" onclick="getDirections('${pharmacy.address}')">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                        ${pharmacy.phone !== 'Non disponible' ? `
+                            <a href="tel:${pharmacy.phone}" class="btn btn-success btn-sm">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `);
+            
+            markersGroup.addLayer(marker);
+        });
+        
+        // Ajuster la vue pour inclure tous les marqueurs
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, { padding: [20, 20] });
+        }
+    }
+    
+    // Géolocalisation de l'utilisateur
+    function getUserLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    
+                    if (map) {
+                        map.setView([userLat, userLng], 14);
+                        
+                        // Ajouter un marqueur pour la position de l'utilisateur
+                        L.marker([userLat, userLng], {
+                            icon: L.divIcon({
+                                className: 'user-location-marker',
+                                html: '<div style="background-color: #007bff; width: 15px; height: 15px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
+                                iconSize: [15, 15],
+                                iconAnchor: [7.5, 7.5]
+                            })
+                        }).addTo(map).bindPopup('Votre position');
+                    }
+                },
+                function(error) {
+                    console.log('Géolocalisation non disponible:', error);
+                }
+            );
+        }
+    }
+    
+    // Initialiser la géolocalisation au chargement
+    getUserLocation();
+});
+</script>
+{% endblock %}

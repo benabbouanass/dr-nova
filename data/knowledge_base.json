@@ -1,0 +1,20 @@
+{
+    "aspirine": {
+        "nom": "Aspirine",
+        "usage": "Anti-inflammatoire non stéroïdien utilisé pour traiter la douleur, la fièvre et l'inflammation. Également utilisé en prévention cardiovasculaire.",
+        "effets_secondaires": "Troubles gastro-intestinaux, risque d'hémorragie, réactions allergiques, acouphènes à forte dose.",
+        "dosage": "Adultes: 500mg à 1g toutes les 4-6 heures, maximum 4g par jour. Pour la prévention cardiovasculaire: 75-100mg par jour."
+    },
+    "paracetamol": {
+        "nom": "Paracétamol",
+        "usage": "Analgésique et antipyrétique utilisé pour traiter la douleur légère à modérée et la fièvre.",
+        "effets_secondaires": "Rares aux doses thérapeutiques. Hépatotoxicité en cas de surdosage.",
+        "dosage": "Adultes: 500mg à 1g toutes les 4-6 heures, maximum 4g par jour. Enfants: 10-15mg/kg toutes les 4-6 heures."
+    },
+    "ibuprofene": {
+        "nom": "Ibuprofène",
+        "usage": "Anti-inflammatoire non stéroïdien pour traiter la douleur, l'inflammation et la fièvre.",
+        "effets_secondaires": "Troubles gastro-intestinaux, risque cardiovasculaire, troubles rénaux, réactions cutanées.",
+        "dosage": "Adultes: 200-400mg toutes les 4-6 heures, maximum 1200mg par jour sans prescription médicale."
+    }
+}

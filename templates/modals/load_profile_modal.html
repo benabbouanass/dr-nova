@@ -1,0 +1,52 @@
+<!-- Modal de chargement de profil -->
+<div class="modal fade" id="loadProfileModal" tabindex="-1" aria-labelledby="loadProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary text-white">
+                <h5 class="modal-title" id="loadProfileModalLabel">
+                    <i class="fas fa-sign-in-alt me-2"></i>Charger un Profil Existant
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <form id="load-profile-form">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="load-profile-id" class="form-label">
+                            <i class="fas fa-id-card me-1"></i>ID du Profil
+                        </label>
+                        <input type="text" class="form-control" id="load-profile-id" name="profile_id" 
+                               placeholder="user_20240101_123456" required>
+                        <div class="form-text">
+                            Saisissez l'ID de votre profil médical (format: user_YYYYMMDD_HHMMSS)
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Note :</strong> Assurez-vous de saisir le bon ID de profil. 
+                        En cas d'oubli, contactez le support technique.
+                    </div>
+                    
+                    <div class="text-center">
+                        <small class="text-muted">
+                            Vous n'avez pas encore de profil ? 
+                            <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#profileModal">
+                                Créer un nouveau profil
+                            </a>
+                        </small>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Charger le Profil
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

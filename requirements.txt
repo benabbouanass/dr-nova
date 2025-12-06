@@ -1,0 +1,36 @@
+# Framework Web
+Flask==2.3.3
+Flask-Session==0.5.0
+Werkzeug==2.3.7
+
+# IA et Machine Learning
+langchain==0.2.16
+langchain-community==0.2.16
+transformers==4.35.0
+torch==2.1.0
+huggingface-hub==0.19.0
+tokenizers==0.15.0
+scikit-learn==1.3.0
+
+# APIs médicales gratuites
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# Synthèse vocale
+pyttsx3==2.90
+
+# Base de données
+psycopg2-binary==2.9.7
+supabase==1.0.4
+
+# Géolocalisation OpenStreetMap
+folium==0.14.0
+geopy==2.4.0
+
+# Utilitaires
+python-dotenv==1.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+pillow>=10.0.0
+Jinja2==3.1.2
